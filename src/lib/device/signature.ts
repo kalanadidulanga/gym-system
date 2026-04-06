@@ -11,5 +11,12 @@ export function verifyDeviceSignature(payload: string, headerValue: string | nul
   }
 
   const expected = createDeviceSignature(payload, secret);
-  return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(headerValue));
+  const expectedBuffer = Buffer.from(expected);
+  const actualBuffer = Buffer.from(headerValue);
+
+  if (expectedBuffer.length !== actualBuffer.length) {
+    return false;
+  }
+
+  return crypto.timingSafeEqual(expectedBuffer, actualBuffer);
 }

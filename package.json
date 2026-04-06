@@ -2,6 +2,7 @@
   "name": "gym-system",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "engines": {
     "node": ">=20.0.0"
   },
@@ -13,6 +14,8 @@
     "typecheck": "tsc --noEmit",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
+    "prisma:deploy": "prisma migrate deploy",
+    "prisma:seed": "prisma db seed",
     "test": "npm run test:unit",
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",
@@ -21,7 +24,8 @@
     "jobs:dev": "node --import tsx ./src/lib/jobs/dev-runner.ts"
   },
   "dependencies": {
-    "@prisma/client": "^6.6.0",
+    "@prisma/adapter-mariadb": "^7.6.0",
+    "@prisma/client": "^7.6.0",
     "next": "^15.2.4",
     "node-cron": "^4.0.7",
     "react": "^19.0.0",
@@ -41,7 +45,8 @@
     "eslint": "^9.24.0",
     "eslint-config-next": "^15.2.4",
     "jsdom": "^26.1.0",
-    "prisma": "^6.6.0",
+    "prisma": "^7.6.0",
+    "dotenv": "^16.6.1",
     "supertest": "^7.1.0",
     "tsx": "^4.19.3",
     "typescript": "^5.8.3",

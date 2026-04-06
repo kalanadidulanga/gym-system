@@ -1,8 +1,13 @@
 import { failure, ok } from "@/lib/utils/api-response";
 import { processPendingMemberEnableJobs } from "@/lib/jobs/member-enable-job";
 import { processPendingPollReconcileJobs } from "@/lib/jobs/poll-reconcile-job";
+import { hasValidInternalJobSecret } from "@/lib/validation/env";
 
-export async function POST() {
+export async function POST(request: Request) {
+  if (!hasValidInternalJobSecret(request.headers.get("x-internal-job-secret"))) {
+    return failure("Unauthorized internal job request", 401);
+  }
+
   try {
     const [enable, reconcile] = await Promise.all([
       processPendingMemberEnableJobs(),

@@ -12,6 +12,7 @@ const config = [
     ignores: [
       ".next/**",
       "node_modules/**",
+      "src/generated/**",
       "coverage/**",
       "dist/**",
       "build/**",

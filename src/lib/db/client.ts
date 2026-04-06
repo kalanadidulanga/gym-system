@@ -1,4 +1,6 @@
-import { PrismaClient } from "@prisma/client";
+import { PrismaMariaDb } from "@prisma/adapter-mariadb";
+
+import { PrismaClient } from "@/generated/prisma/client";
 
 declare global {
   var __prisma__: PrismaClient | undefined;
@@ -7,6 +9,7 @@ declare global {
 export const prisma =
   globalThis.__prisma__ ??
   new PrismaClient({
+    adapter: new PrismaMariaDb(process.env.DATABASE_URL ?? ""),
     log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
   });
 

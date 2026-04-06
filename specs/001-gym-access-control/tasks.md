@@ -101,10 +101,10 @@
 
 **Purpose**: Complete implementation hardening, operator usability, and deployment readiness across all stories.
 
-- [ ] T040 [P] Update implementation-facing project documentation in README.md and specs/001-gym-access-control/quickstart.md
-- [ ] T041 [P] Add seed and demo data generation for devices, packages, and sample members in prisma/seed.ts
-- [ ] T042 Harden credential handling and configuration safety for device secrets and job scheduling in src/lib/validation/env.ts and src/lib/device/signature.ts
-- [ ] T043 Run the documented quickstart workflow and capture any implementation adjustments in specs/001-gym-access-control/quickstart.md
+- [X] T040 [P] Update implementation-facing project documentation in README.md and specs/001-gym-access-control/quickstart.md
+- [X] T041 [P] Add seed and demo data generation for devices, packages, and sample members in prisma/seed.ts
+- [X] T042 Harden credential handling and configuration safety for device secrets and job scheduling in src/lib/validation/env.ts and src/lib/device/signature.ts
+- [X] T043 Run the documented quickstart workflow and capture any implementation adjustments in specs/001-gym-access-control/quickstart.md
 
 ---
 
