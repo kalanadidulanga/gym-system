@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.git/
+Dockerfile*
+.dockerignore
+coverage/
+playwright-report/
+test-results/
+*.log
+.env*

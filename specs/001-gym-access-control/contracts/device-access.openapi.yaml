@@ -1,0 +1,80 @@
+openapi: 3.1.0
+info:
+  title: Gym Device Access Webhook API
+  version: 1.0.0
+  description: Contract for receiving Hikvision-originated access events into the gym management system.
+paths:
+  /api/webhooks/device-access:
+    post:
+      summary: Ingest device access event
+      operationId: ingestDeviceAccessEvent
+      parameters:
+        - in: header
+          name: X-Device-Signature
+          required: true
+          schema:
+            type: string
+          description: HMAC or equivalent device signature used to verify trusted origin.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeviceAccessEvent'
+      responses:
+        '200':
+          description: Event accepted and processed
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - eventId
+                properties:
+                  status:
+                    type: string
+                    enum: [accepted]
+                  eventId:
+                    type: string
+        '400':
+          description: Invalid payload
+        '401':
+          description: Signature invalid or unauthorized device
+        '409':
+          description: Duplicate event already processed
+components:
+  schemas:
+    DeviceAccessEvent:
+      type: object
+      required:
+        - eventTime
+        - deviceId
+        - eventType
+        - userId
+      properties:
+        eventId:
+          type: string
+          description: Device-supplied unique event identifier when available.
+        eventTime:
+          type: string
+          format: date-time
+        deviceId:
+          type: string
+        eventType:
+          type: string
+          enum: [access_granted, access_denied]
+        userId:
+          type: string
+        method:
+          type: string
+          enum: [fingerprint]
+          default: fingerprint
+        matchScore:
+          type: integer
+          minimum: 0
+          maximum: 100
+        readerName:
+          type: string
+        payloadVersion:
+          type: string

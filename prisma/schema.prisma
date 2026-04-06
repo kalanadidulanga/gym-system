@@ -1,0 +1,184 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum SubscriptionStatus {
+  active
+  expired
+  cancelled
+}
+
+enum DeviceStatus {
+  active
+  offline
+}
+
+enum SyncStatus {
+  pending
+  synced
+  failed
+}
+
+enum AccessEventType {
+  granted
+  denied
+}
+
+enum AttendanceStatus {
+  open
+  closed
+}
+
+enum SyncJobType {
+  full_sync
+  member_enable
+  member_disable
+  poll_reconcile
+}
+
+enum SyncJobTrigger {
+  manual
+  expiry_validation
+  webhook_failure
+  renewal
+}
+
+enum SyncJobStatus {
+  pending
+  in_progress
+  succeeded
+  failed
+}
+
+model Member {
+  id                 String              @id @default(cuid())
+  name               String
+  phone              String
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  subscriptions      Subscription[]
+  biometricMappings  BiometricMapping[]
+  attendanceSessions AttendanceSession[]
+}
+
+model MembershipPackage {
+  id            String         @id @default(cuid())
+  name          String
+  price         Decimal        @db.Decimal(10, 2)
+  durationDays  Int
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  subscriptions Subscription[]
+}
+
+model Subscription {
+  id        String             @id @default(cuid())
+  memberId  String
+  packageId String
+  startDate DateTime
+  endDate   DateTime
+  status    SubscriptionStatus @default(active)
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+  member    Member             @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  package   MembershipPackage  @relation(fields: [packageId], references: [id], onDelete: Restrict)
+
+  @@index([memberId, status, endDate])
+}
+
+model AccessDevice {
+  id                 String              @id @default(cuid())
+  name               String
+  location           String
+  deviceModel        String
+  deviceSerialOrIp   String              @unique
+  apiKey             String
+  status             DeviceStatus        @default(active)
+  lastEventAt        DateTime?
+  lastSyncAt         DateTime?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  biometricMappings  BiometricMapping[]
+  accessEvents       AccessEvent[]
+  syncJobs           SyncJob[]
+  attendanceSessions AttendanceSession[]
+}
+
+model BiometricMapping {
+  id                String        @id @default(cuid())
+  memberId          String
+  deviceId          String
+  deviceUserId      String
+  enrolledAt        DateTime?
+  syncStatus        SyncStatus    @default(pending)
+  lastSyncAttemptAt DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  member            Member        @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  device            AccessDevice  @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  accessEvents      AccessEvent[]
+
+  @@unique([deviceId, deviceUserId])
+  @@index([memberId, deviceId])
+}
+
+model AccessEvent {
+  id                 String             @id @default(cuid())
+  deviceId           String
+  biometricMappingId String?
+  externalEventId    String?
+  eventType          AccessEventType
+  eventTimestamp     DateTime
+  receivedAt         DateTime           @default(now())
+  method             String             @default("fingerprint")
+  payloadSnapshot    Json
+  createdAt          DateTime           @default(now())
+  device             AccessDevice       @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  biometricMapping   BiometricMapping?  @relation(fields: [biometricMappingId], references: [id], onDelete: SetNull)
+  checkInSession     AttendanceSession? @relation("CheckInEvent")
+  checkOutSession    AttendanceSession? @relation("CheckOutEvent")
+
+  @@unique([deviceId, externalEventId])
+  @@index([deviceId, eventTimestamp(sort: Desc)])
+  @@index([biometricMappingId, eventTimestamp])
+}
+
+model AttendanceSession {
+  id              String           @id @default(cuid())
+  memberId        String
+  deviceId        String
+  checkInEventId  String           @unique
+  checkOutEventId String?          @unique
+  checkInAt       DateTime
+  checkOutAt      DateTime?
+  status          AttendanceStatus @default(open)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  member          Member           @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  device          AccessDevice     @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  checkInEvent    AccessEvent      @relation("CheckInEvent", fields: [checkInEventId], references: [id], onDelete: Restrict)
+  checkOutEvent   AccessEvent?     @relation("CheckOutEvent", fields: [checkOutEventId], references: [id], onDelete: SetNull)
+
+  @@index([memberId, status, checkInAt(sort: Desc)])
+}
+
+model SyncJob {
+  id           String         @id @default(cuid())
+  deviceId     String
+  jobType      SyncJobType
+  triggeredBy  SyncJobTrigger
+  status       SyncJobStatus  @default(pending)
+  errorMessage String?
+  startedAt    DateTime?
+  completedAt  DateTime?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  device       AccessDevice   @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+
+  @@index([deviceId, jobType, status, createdAt(sort: Desc)])
+}
