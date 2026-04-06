@@ -30,7 +30,7 @@ export default async function MembersNewPage() {
 
   if (packages.length === 0) {
     return (
-      <div className="max-w-2xl mx-auto py-12">
+      <div className="py-12">
         <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 text-center">
           <h2 className="text-lg font-semibold text-yellow-900 mb-2">
             No Packages Available
@@ -51,7 +51,7 @@ export default async function MembersNewPage() {
 
   if (devices.length === 0) {
     return (
-      <div className="max-w-2xl mx-auto py-12">
+      <div className="py-12">
         <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 text-center">
           <h2 className="text-lg font-semibold text-yellow-900 mb-2">
             No Access Devices Available

@@ -14,10 +14,10 @@ export default async function DevicesPage() {
   });
 
   return (
-    <div className="py-12 px-4">
-      <div className="max-w-4xl mx-auto">
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">
+    <div className="py-6 px-1">
+      <div>
+        <div className="bg-white rounded-xl shadow-[0_2px_12px_-4px_rgba(0,0,0,0.04)] p-6">
+          <h2 className="text-[20px] font-bold text-gray-900 mb-6">
             Access Devices
           </h2>
 

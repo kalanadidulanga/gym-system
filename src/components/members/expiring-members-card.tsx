@@ -9,29 +9,29 @@ type ExpiringMemberRow = {
 
 export function ExpiringMembersCard({ members }: { members: ExpiringMemberRow[] }) {
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-      <div className="mb-4 flex items-center justify-between">
-        <div>
-          <h2 className="text-lg font-semibold text-gray-950">Expiring Memberships</h2>
-          <p className="text-sm text-gray-500">Members who need renewal before device access is lost.</p>
-        </div>
-        <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-800">
-          {members.length} due soon
-        </span>
+    <section className="rounded-xl bg-white p-6 shadow-[0_2px_12px_-4px_rgba(0,0,0,0.04)]">
+      <div className="mb-5 flex items-center justify-between">
+        <h2 className="text-[17px] font-medium text-gray-900">Expiring Memberships</h2>
       </div>
 
       <div className="space-y-4">
         {members.length === 0 ? (
-          <p className="text-sm text-gray-500">No memberships are expiring soon.</p>
+          <p className="text-sm text-gray-400">No memberships are expiring soon.</p>
         ) : (
           members.map((member) => (
-            <div key={member.subscriptionId} className="flex flex-col gap-3 rounded-xl border border-gray-100 p-4 md:flex-row md:items-center md:justify-between">
-              <div>
-                <div className="font-medium text-gray-950">{member.memberName}</div>
-                <div className="text-sm text-gray-600">{member.packageName}</div>
-                <div className="text-xs text-gray-500">Expires {member.endDate}</div>
+            <div key={member.subscriptionId} className="flex items-center gap-4">
+              <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-50 text-orange-600`}>
+                <span className="text-[14px] font-bold leading-none">{member.memberName.charAt(0)}</span>
               </div>
-              <RenewMembershipButton subscriptionId={member.subscriptionId} />
+              <div className="min-w-0 flex-1">
+                 <div className="truncate text-[14px] font-medium text-gray-900">{member.memberName}</div>
+                 <div className="truncate text-[11px] font-medium text-gray-400 mt-0.5">Expires {member.endDate}</div>
+              </div>
+              <span
+                 className={`rounded-md bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700`}
+              >
+                DUE
+              </span>
             </div>
           ))
         )}

@@ -36,9 +36,9 @@ export function RenewMembershipButton({ subscriptionId }: { subscriptionId: stri
         type="button"
         onClick={handleRenew}
         disabled={loading}
-        className="rounded-full bg-gray-950 px-4 py-2 text-sm font-medium text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-60"
+        className="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {loading ? "Renewing..." : "Renew Membership"}
+        {loading ? "Renewing..." : "Renew"}
       </button>
       {error ? <p className="text-xs text-red-600">{error}</p> : null}
     </div>

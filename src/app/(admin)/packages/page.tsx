@@ -15,8 +15,8 @@ export default async function PackagesPage() {
   });
 
   return (
-    <div className="py-12 px-4">
-      <div className="max-w-6xl mx-auto">
+    <div className="py-6 px-1">
+      <div>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Form Section */}
           <div className="lg:col-span-1">
@@ -25,8 +25,8 @@ export default async function PackagesPage() {
 
           {/* Packages List Section */}
           <div className="lg:col-span-2">
-            <div className="bg-white rounded-lg shadow-md p-6">
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">
+            <div className="bg-white rounded-xl shadow-[0_2px_12px_-4px_rgba(0,0,0,0.04)] p-6">
+              <h2 className="text-[20px] font-bold text-gray-900 mb-6">
                 Membership Packages
               </h2>
 

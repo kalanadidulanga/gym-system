@@ -101,12 +101,12 @@ export function MemberOnboardingForm({
   const selectedPackage = packages.find((p) => p.id === formData.packageId);
 
   return (
-    <div className="max-w-2xl mx-auto">
+    <div>
       <form
         onSubmit={handleSubmit}
-        className="bg-white rounded-lg shadow-md p-6 space-y-6"
+        className="bg-white rounded-xl shadow-[0_2px_12px_-4px_rgba(0,0,0,0.04)] p-6 space-y-6"
       >
-        <h2 className="text-2xl font-bold text-gray-900">Add New Member</h2>
+        <h2 className="text-[20px] font-bold text-gray-900">Add New Member</h2>
 
         {error && (
           <div className="bg-red-50 border border-red-200 rounded p-4 text-red-700">
